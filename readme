@@ -1,0 +1,50 @@
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    email VARCHAR(100),
+    region VARCHAR(50),
+    sign_up_date DATE
+);
+CREATE TABLE Products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(255),
+    category VARCHAR(100),
+    price DECIMAL(10, 2),
+    stock_quantity INT
+);
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    total_amount DECIMAL(10, 2),
+    order_status VARCHAR(50),
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+);
+CREATE TABLE Order_Items (
+    order_item_id INT PRIMARY KEY,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    unit_price DECIMAL(10, 2),
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+CREATE TABLE Marketing_Campaigns (
+    campaign_id INT PRIMARY KEY,
+    campaign_name VARCHAR(255),
+    start_date DATE,
+    end_date DATE,
+    budget DECIMAL(10, 2),
+    revenue DECIMAL(10, 2)
+);
+CREATE TABLE Campaign_Engagement (
+    engagement_id INT PRIMARY KEY,
+    campaign_id INT,
+    customer_id INT,
+    engagement_date DATE,
+    engagement_type VARCHAR(100),  -- E.g., "Click", "View", "Purchase"
+    FOREIGN KEY (campaign_id) REFERENCES Marketing_Campaigns(campaign_id),
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+);
+
